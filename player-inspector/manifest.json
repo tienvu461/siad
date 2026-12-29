@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Stream Collector",
+  "version": "2.6.0",
+  "minimum_chrome_version": "120",
+  "description": "Detect HLS playlists, download segments, and assemble a video locally.",
+  "permissions": ["webRequest", "storage", "unlimitedStorage", "downloads", "activeTab", "declarativeNetRequestWithHostAccess"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "background": {"service_worker": "background.js", "type": "module"},
+  "action": {"default_popup": "popup.html", "default_title": "Stream Collector"},
+  "content_scripts": [
+    {
+      "matches": ["https://PLACEHOLDER/*"],
+      "js": ["filesunny-probe.js"],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "https://video.playerrecord.cfd/e/*",
+        "https://streamorigin.cc/e/*",
+        "https://*.streamorigin.cc/e/*"
+      ],
+      "js": ["inspect.js"],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
+    }
+  ]
+}

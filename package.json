@@ -1,0 +1,16 @@
+{
+  "name": "stream-collector",
+  "version": "2.6.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-vendor.js",
+    "pretest": "npm run build",
+    "test": "node tests/run.mjs",
+    "pretest:browser": "npm run build",
+    "test:browser": "node tests/browser.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.62.1"
+  }
+}

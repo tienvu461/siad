@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Download · Stream Collector</title><link rel="stylesheet" href="style.css"></head>
+<body><main class="workspace">
+  <header><div><span class="eyebrow">STREAM COLLECTOR</span><h1>One stream. One video.</h1></div><span class="pill">Runs on your device</span></header>
+  <p class="muted">One asset downloads at a time. Add more while it runs; they will wait in the shared queue. Keep this tab open.</p>
+  <section>
+    <label for="source">Playlist or MP4 URL</label><input id="source" type="url" placeholder="https://example.com/index.m3u8" autocomplete="off">
+    <div class="grid"><div><label for="filename">Video filename</label><input id="filename" value="video"></div>
+    <div><label for="format">Output</label><select id="format"><option value="mp4">MP4 · indexed, seekable video</option><option value="ts">TS · original packets</option></select></div>
+    <div><label for="workers">Parallel segments</label><input id="workers" type="number" min="1" max="12" value="8"></div></div>
+    <div class="grid"><div><label for="quality">Quality</label><select id="quality"><option value="best">Highest available</option><option value="lowest">Lowest available</option></select></div>
+    <div><label for="save-mode">Save method</label><select id="save-mode"><option value="downloads">Downloads folder · default</option><option value="disk">Stream to a chosen folder</option></select></div></div>
+    <div class="toolbar"><button id="choose-folder" class="secondary">Choose another output folder</button><span id="folder-name" class="muted">Videos save to Chrome's Downloads location by default, including large files.</span></div>
+    <label class="check"><input id="allow-missing" type="checkbox"> Recovery mode: continue past unavailable segments. Output is named .recovered.mp4 and marked incomplete if any segments are missing.</label>
+    <details><summary>Playback request headers</summary><p class="muted">Captured Referer and Origin values help hosts that require the playback page. Cookies are handled by Chrome; session requirements can still prevent a download.</p>
+    <label for="referer">Referer (optional)</label><input id="referer" type="url" autocomplete="off"><label for="origin">Origin (optional)</label><input id="origin" type="url" autocomplete="off"></details>
+    <div class="toolbar"><button id="start">Add to download queue</button><button id="cancel" class="secondary" disabled>Cancel current asset</button></div>
+  </section>
+  <section aria-live="polite"><div class="progress-heading"><strong id="phase">Ready</strong><span id="amount" class="muted"></span></div>
+    <progress id="progress" value="0" max="1"></progress><p id="status" role="status">Unencrypted HLS VOD, including PNG-wrapped segments and separate video/audio playlists.</p>
+    <a id="save-again" hidden>Save assembled video again</a>
+  </section>
+  <section><div class="progress-heading"><h2>Shared download queue</h2><span id="queue-count" class="pill">0 waiting</span></div>
+    <p class="muted">All Download buttons feed this queue. Failed assets stay available to retry.</p>
+    <div class="toolbar"><button id="queue-pause" class="secondary">Pause queue</button><button id="queue-clear" class="secondary">Clear finished</button><button id="queue-export" class="secondary">Export pending .txt</button></div>
+    <div id="jobs" aria-live="polite"></div>
+  </section>
+  <section><h2>Bulk add</h2><p class="muted">One HLS URL per line. Imported URLs join the same queue.</p>
+    <label for="queue">Playlists to add</label><textarea id="queue" rows="5" spellcheck="false" placeholder="https://example.com/video-one.m3u8&#10;https://example.com/video-two.m3u8"></textarea>
+    <div class="toolbar"><button id="queue-add" class="secondary">Add URL above to list</button><button id="queue-import" class="secondary">Import .txt</button><button id="queue-start">Add list to queue</button></div>
+    <input type="file" id="queue-file" accept=".txt,text/plain" hidden>
+  </section>
+  <footer>Use the master playlist to include separate audio tracks. Live streams, encrypted HLS, and DASH downloads are unsupported. Closing this tab pauses the queue.</footer>
+</main><script src="vendor/mux.js"></script><script src="download.js" type="module"></script></body></html>

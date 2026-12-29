@@ -1,0 +1,57 @@
+# Dependencies and generated outputs
+node_modules/
+/dist/
+/build/
+/coverage/
+/test-results/
+/playwright-report/
+/blob-report/
+/player-inspector/vendor/
+*.zip
+*.crx
+*.xpi
+*.log
+
+# Local captures, downloaded media, and diagnostic exports
+/artifacts/
+/captures/
+/downloads/
+*.har
+*.har.gz
+*.saz
+*.m3u8
+*.mpd
+*.mp4
+*.m4s
+*.m2ts
+*.mkv
+*.webm
+*.aac
+*.mp3
+*.wav
+stream-collector-report*.json
+pending-playlists*.txt
+playlist-urls*.txt
+capture-summary*.json
+
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+/.aws/
+/.ssh/
+
+# Local agent/editor state and OS files
+/.agents/
+/.codex/
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo

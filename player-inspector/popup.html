@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stream Collector</title><link rel="stylesheet" href="style.css"></head>
+<body class="popup">
+  <header><div><span class="eyebrow">LOCAL VIDEO TOOLS</span><h1>Stream Collector</h1></div><span class="pill" id="count">0 found</span></header>
+  <p class="muted">Queue the player playlist or a master playlist for video and audio. Individual fragments are grouped out of the way.</p>
+  <div class="toolbar"><button id="refresh" class="secondary">Refresh</button><button id="clear" class="secondary">Clear</button><button id="manual">Paste a playlist</button></div>
+  <p id="status" role="status" aria-live="polite"></p>
+  <main id="streams"></main>
+  <footer>All downloads join one shared queue. One asset runs at a time. No DevTools required.</footer>
+  <script src="popup.js" type="module"></script>
+</body></html>
